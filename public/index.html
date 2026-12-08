@@ -1,0 +1,275 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CampusFix | Campus Issue Management</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <span class="logo-icon">C</span>
+                <h2>CampusFix</h2>
+            </div>
+
+            <p class="menu-label">MENU</p>
+
+            <nav class="sidebar-nav">
+
+                <a href="#dashboard" class="nav-link active">
+                    <span>▦</span> Dashboard
+                </a>
+
+                <a href="#report" class="nav-link">
+                    <span>＋</span> Report Issue
+                </a>
+
+                <a href="#issues" class="nav-link">
+                    <span>☷</span> All Issues
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>CampusFix</p>
+                <small>Campus Management System</small>
+            </div>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- HEADER -->
+            <header class="topbar">
+
+                <div>
+                    <p class="welcome-text">Welcome back!</p>
+                    <h1>Campus Dashboard</h1>
+                </div>
+
+                <button class="primary-btn" id="reportBtn">
+                    + Report an Issue
+                </button>
+
+            </header>
+
+            <!-- DASHBOARD -->
+            <section id="dashboard">
+
+                <div class="section-heading">
+                    <h2>Overview</h2>
+                    <p>Track and manage campus issues.</p>
+                </div>
+
+                <!-- STATISTICS -->
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <p>Total Issues</p>
+                        <h2 id="totalIssues">0</h2>
+                        <span>All reported issues</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Pending</p>
+                        <h2 id="pendingIssues">0</h2>
+                        <span>Awaiting attention</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>In Progress</p>
+                        <h2 id="progressIssues">0</h2>
+                        <span>Currently being handled</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Resolved</p>
+                        <h2 id="resolvedIssues">0</h2>
+                        <span>Successfully completed</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- REPORT ISSUE FORM -->
+            <section id="report" class="content-section">
+
+                <div class="section-heading">
+                    <h2>Report a New Issue</h2>
+                    <p>Help us improve your campus.</p>
+                </div>
+
+                <form id="issueForm" class="issue-form">
+
+                    <div class="form-group">
+                        <label for="title">Issue Title</label>
+                        <input
+                            type="text"
+                            id="title"
+                            placeholder="Enter issue title"
+                            required
+                            minlength="5"
+                            maxlength="100"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Description</label>
+                        <textarea
+                            id="description"
+                            placeholder="Describe the issue..."
+                            required
+                            minlength="10"
+                            maxlength="1000"
+                        ></textarea>
+                    </div>
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label for="category">Category</label>
+
+                            <select id="category" required>
+                                <option value="">Select category</option>
+                                <option value="Electrical">Electrical</option>
+                                <option value="Plumbing">Plumbing</option>
+                                <option value="Internet">Internet</option>
+                                <option value="Cleanliness">Cleanliness</option>
+                                <option value="Furniture">Furniture</option>
+                                <option value="Infrastructure">Infrastructure</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="priority">Priority</label>
+
+                            <select id="priority" required>
+                                <option value="Low">Low</option>
+                                <option value="Medium" selected>Medium</option>
+                                <option value="High">High</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+                        <label for="location">Location</label>
+
+                        <input
+                            type="text"
+                            id="location"
+                            placeholder="Example: Computer Lab 2"
+                            required
+                            maxlength="150"
+                        >
+                    </div>
+
+                    <button type="submit" class="primary-btn">
+                        Submit Issue
+                    </button>
+
+                    <p id="formMessage" role="status"></p>
+
+                </form>
+
+            </section>
+
+            <!-- ALL ISSUES -->
+            <section id="issues" class="content-section">
+
+                <div class="section-heading">
+                    <h2>Recent Issues</h2>
+                    <p>View and manage reported campus issues.</p>
+                </div>
+
+                <!-- SEARCH AND FILTERS -->
+                <div class="filter-container">
+
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="Search issues..."
+                    >
+
+                    <select id="statusFilter">
+                        <option value="">All Statuses</option>
+                        <option value="Pending">Pending</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Resolved">Resolved</option>
+                    </select>
+
+                    <select id="categoryFilter">
+                        <option value="">All Categories</option>
+                        <option value="Electrical">Electrical</option>
+                        <option value="Plumbing">Plumbing</option>
+                        <option value="Internet">Internet</option>
+                        <option value="Cleanliness">Cleanliness</option>
+                        <option value="Furniture">Furniture</option>
+                        <option value="Infrastructure">Infrastructure</option>
+                        <option value="Other">Other</option>
+                    </select>
+
+                </div>
+
+                <!-- ISSUES TABLE -->
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Issue</th>
+                                <th>Category</th>
+                                <th>Location</th>
+                                <th>Priority</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="issuesTableBody">
+
+                            <tr>
+                                <td colspan="6">Loading issues...</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p id="loadingMessage" role="status"></p>
+
+            </section>
+
+            <footer class="footer">
+                <p>© 2026 CampusFix. Campus Issue Management System.</p>
+            </footer>
+
+        </main>
+
+    </div>
+
+</body>
+</html>
